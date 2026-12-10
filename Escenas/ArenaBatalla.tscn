@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://6y34w20yyjct"]
+
+[ext_resource type="Script" uid="uid://3qjvvcirlir0" path="res://scripts/camara_principal.gd" id="1_iek7c"]
+[ext_resource type="Texture2D" uid="uid://dvfr141fykxli" path="res://texturas/suelo ring.png" id="1_mmbov"]
+[ext_resource type="Shader" uid="uid://6rv5l4rlfnnu" path="res://shaders/ArenaBatalla.gdshader" id="1_qj33r"]
+[ext_resource type="PackedScene" uid="uid://dm4e10xsm1ctn" path="res://Escenas/personaje.tscn" id="2_u604i"]
+[ext_resource type="PackedScene" uid="uid://chfmgd3scsres" path="res://Escenas/enemigo.tscn" id="3_fkr3y"]
+[ext_resource type="PackedScene" uid="uid://4qs1kuepx6qq" path="res://Escenas/fondo_comic.tscn" id="4_pwc1w"]
+[ext_resource type="Script" uid="uid://dqacocpx0q50e" path="res://scripts/gestor_partida.gd" id="7_bl1e2"]
+[ext_resource type="AudioStream" uid="uid://bmh3tfewpcrsx" path="res://musica/background.wav" id="8_t6ahs"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_oldxp"]
+size = Vector3(10, 1, 10)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dvhqx"]
+render_priority = 0
+shader = ExtResource("1_qj33r")
+shader_parameter/textura_arriba = ExtResource("1_mmbov")
+shader_parameter/color_fondo = Color(0.75, 0.7, 0.5, 1)
+shader_parameter/tamano_caja = Vector3(10, 1, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i30ul"]
+size = Vector3(10, 1, 10)
+
+[node name="Origen(0,0)" type="Node3D" unique_id=1228359358]
+
+[node name="Sol" type="DirectionalLight3D" parent="." unique_id=1940016687]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.7071068, 0, -0.7071068, 0.70710677, 0, 5, 8)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=346204484 node_paths=PackedStringArray("tatami")]
+transform = Transform3D(1, 0, 0, 0, 0.6140278, 0.78928447, 0, -0.78928447, 0.6140278, 0, 2.6023417, 3.6698766)
+script = ExtResource("1_iek7c")
+tatami = NodePath("../Escenario/tatami")
+
+[node name="Escenario" type="Node3D" parent="." unique_id=1911213118]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="tatami" type="MeshInstance3D" parent="Escenario" unique_id=2055069345]
+mesh = SubResource("BoxMesh_oldxp")
+surface_material_override/0 = SubResource("ShaderMaterial_dvhqx")
+
+[node name="Tatami" type="StaticBody3D" parent="Escenario/tatami" unique_id=1821616277]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Escenario/tatami/Tatami" unique_id=1678592651]
+shape = SubResource("BoxShape3D_i30ul")
+
+[node name="Fondo" parent="Escenario" unique_id=1163652709 instance=ExtResource("4_pwc1w")]
+transform = Transform3D(200, 0, 0, 0, 1, 0, 0, 0, 200, 0, -10, 0)
+
+[node name="Personaje" parent="." unique_id=421144133 instance=ExtResource("2_u604i")]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 3.794959, 0.7153125, -3.3906183)
+
+[node name="Enemigo" parent="." unique_id=1476726485 instance=ExtResource("3_fkr3y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9067678, 0.05728817, 4.062129)
+rango_vision = 15.0
+depurar = true
+
+[node name="GestorPartida" type="Node" parent="." unique_id=1210245467]
+script = ExtResource("7_bl1e2")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=636114379]
+stream = ExtResource("8_t6ahs")
+autoplay = true

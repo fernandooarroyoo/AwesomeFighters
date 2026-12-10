@@ -1,0 +1,5 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://vuh1akylfjj7"]
+
+[resource]
+resource_name = "Main_Light"
+albedo_color = Color(0.8212762, 0.6493341, 0.40254387, 1)

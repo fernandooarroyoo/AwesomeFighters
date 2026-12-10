@@ -1,0 +1,220 @@
+[gd_scene format=3 uid="uid://iqksnsy6lbxt"]
+
+[ext_resource type="Script" uid="uid://b60cqfoooiaox" path="res://scripts/ganador.gd" id="1_aqbrs"]
+[ext_resource type="FontFile" uid="uid://cgoj5qeacjej2" path="res://fuentes/Bangers-Regular.ttf" id="2_4gfxb"]
+[ext_resource type="Script" uid="uid://cxuybm04ddtm4" path="res://scripts/boton_comic.gd" id="3_7hydr"]
+[ext_resource type="PackedScene" uid="uid://2jfbd7cmd88h" path="res://Models/Animated Platformer Character by Quaternius - kKtL4zvS3n.glb" id="5_ihk7u"]
+[ext_resource type="Material" uid="uid://wrl6y5bmvjqh" path="res://Models/materials_enemy/Main.tres" id="6_pmfl0"]
+[ext_resource type="Material" uid="uid://vuh1akylfjj7" path="res://Models/materials_enemy/Main_Light.tres" id="7_m7wge"]
+[ext_resource type="Material" uid="uid://cluqnh3wvhejh" path="res://Models/materials_enemy/White.tres" id="8_hbwsv"]
+[ext_resource type="Material" uid="uid://i7csq52j7265" path="res://Models/materials_enemy/EyeColor.tres" id="9_48fo0"]
+[ext_resource type="Material" uid="uid://dqerynkykdun2" path="res://Models/materials_enemy/Black.tres" id="10_jjjw6"]
+[ext_resource type="Material" uid="uid://bemtbi3hp5a1o" path="res://Models/materials_enemy/Main_2.tres" id="11_an3df"]
+[ext_resource type="PackedScene" uid="uid://4qs1kuepx6qq" path="res://Escenas/fondo_comic.tscn" id="11_ihk7u"]
+[ext_resource type="AudioStream" uid="uid://cu4suj8etcjtt" path="res://musica/win.mp3" id="12_pmfl0"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_aqbrs"]
+font = ExtResource("2_4gfxb")
+font_size = 140
+font_color = Color(1, 0.8235294, 0.24705882, 1)
+outline_size = 28
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 28
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(10, 10)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_yt0r7"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_llmov"]
+radius = 0.15
+height = 0.48409426
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_5c237"]
+radius = 0.99643725
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ri7u6"]
+radius = 0.19189453
+height = 0.80908203
+
+[node name="Ganador" type="Node3D" unique_id=1883591487 node_paths=PackedStringArray("modelos", "titulo", "boton_menu", "boton_salir")]
+script = ExtResource("1_aqbrs")
+escena_menu = "uid://r15bw7c6wgsd"
+modelos = [NodePath("Rojo"), NodePath("Azul")]
+pausa_entre_saludos = 5.0
+titulo = NodePath("Control/VBoxContainer/Label")
+boton_menu = NodePath("Control/boton_menu")
+boton_salir = NodePath("Control/boton_salir")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=413529477]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58263445, 3.6666737)
+
+[node name="Control" type="Control" parent="." unique_id=421790457]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control" unique_id=1715224483]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -700.0
+offset_top = 40.0
+offset_right = 700.0
+offset_bottom = 240.0
+grow_horizontal = 2
+
+[node name="Label" type="Label" parent="Control/VBoxContainer" unique_id=1290668910]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "GANADOR!"
+label_settings = SubResource("LabelSettings_aqbrs")
+
+[node name="boton_menu" type="Button" parent="Control" unique_id=518118647]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -580.0
+offset_top = -200.0
+offset_right = -60.0
+offset_bottom = -60.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "menu principal"
+script = ExtResource("3_7hydr")
+fuente = ExtResource("2_4gfxb")
+tamano_fuente = 52
+
+[node name="boton_salir" type="Button" parent="Control" unique_id=1775430296]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 80.0
+offset_top = -180.0
+offset_right = 420.0
+offset_bottom = -80.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "salir"
+script = ExtResource("3_7hydr")
+color_fondo = Color(0.8509804, 0.21176471, 0.21176471, 1)
+color_hover = Color(0.9490196, 0.33333334, 0.33333334, 1)
+color_texto = Color(1, 1, 1, 1)
+fuente = ExtResource("2_4gfxb")
+tamano_fuente = 40
+sombra = Vector2(5, 5)
+inclinacion = -0.15
+
+[node name="Rojo" parent="." unique_id=1654461038 instance=ExtResource("5_ihk7u")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 1.6240442)
+
+[node name="Body" parent="Rojo/RootNode/CharacterArmature/Skeleton3D" parent_id_path=PackedInt32Array(1654461038, 1539976226) index="10" unique_id=1762774195]
+surface_material_override/0 = ExtResource("6_pmfl0")
+surface_material_override/1 = ExtResource("7_m7wge")
+surface_material_override/2 = ExtResource("8_hbwsv")
+
+[node name="Ears" parent="Rojo/RootNode/CharacterArmature/Skeleton3D" parent_id_path=PackedInt32Array(1654461038, 1539976226) index="11" unique_id=1463920297]
+surface_material_override/0 = ExtResource("6_pmfl0")
+
+[node name="Head" parent="Rojo/RootNode/CharacterArmature/Skeleton3D" parent_id_path=PackedInt32Array(1654461038, 1539976226) index="12" unique_id=1536832134]
+surface_material_override/0 = ExtResource("6_pmfl0")
+surface_material_override/1 = ExtResource("7_m7wge")
+surface_material_override/2 = ExtResource("9_48fo0")
+surface_material_override/3 = ExtResource("8_hbwsv")
+surface_material_override/4 = ExtResource("10_jjjw6")
+
+[node name="Arms" parent="Rojo/RootNode/CharacterArmature/Skeleton3D" parent_id_path=PackedInt32Array(1654461038, 1539976226) index="13" unique_id=317768220]
+surface_material_override/0 = ExtResource("6_pmfl0")
+surface_material_override/1 = ExtResource("7_m7wge")
+
+[node name="Hitbox" type="Area3D" parent="Rojo/RootNode/CharacterArmature" parent_id_path=PackedInt32Array(1654461038, 1205612421) index="1" unique_id=1863886088 groups=["enemy_attack"]]
+transform = Transform3D(0.01, 0, 0, 0, -4.371139e-10, -0.01, 0, 0.01, -4.371139e-10, -0.00020258127, -0.011444982, 0.012452205)
+collision_layer = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rojo/RootNode/CharacterArmature/Hitbox" unique_id=1779244229]
+shape = SubResource("SphereShape3D_yt0r7")
+disabled = true
+
+[node name="hurtbox" type="Area3D" parent="Rojo/RootNode/CharacterArmature" parent_id_path=PackedInt32Array(1654461038, 1205612421) index="2" unique_id=2090775092 groups=["enemigo"]]
+transform = Transform3D(0.03333333, 0, 0, 0, -3.973643e-09, -0.03333333, 0, 0.03333333, -3.973643e-09, 0, 0, 0)
+collision_layer = 2
+
+[node name="cshape_hurtbox" type="CollisionShape3D" parent="Rojo/RootNode/CharacterArmature/hurtbox" unique_id=1477194107]
+transform = Transform3D(1.9999999, 0, 0, 0, 2, 0, 0, 0, 1.9999999, 0, 0.5, 0)
+shape = SubResource("CapsuleShape3D_llmov")
+
+[node name="AnimationPlayer" parent="Rojo" index="1" unique_id=1195626059]
+autoplay = &"CharacterArmature|Idle"
+speed_scale = 3.0
+
+[node name="Azul" parent="." unique_id=944714472 instance=ExtResource("5_ihk7u")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 1.6240442)
+
+[node name="Body" parent="Azul/RootNode/CharacterArmature/Skeleton3D" parent_id_path=PackedInt32Array(944714472, 1539976226) index="10" unique_id=1762774195]
+surface_material_override/0 = ExtResource("11_an3df")
+surface_material_override/1 = ExtResource("7_m7wge")
+surface_material_override/2 = ExtResource("8_hbwsv")
+
+[node name="Ears" parent="Azul/RootNode/CharacterArmature/Skeleton3D" parent_id_path=PackedInt32Array(944714472, 1539976226) index="11" unique_id=1463920297]
+surface_material_override/0 = ExtResource("11_an3df")
+
+[node name="Head" parent="Azul/RootNode/CharacterArmature/Skeleton3D" parent_id_path=PackedInt32Array(944714472, 1539976226) index="12" unique_id=1536832134]
+surface_material_override/0 = ExtResource("11_an3df")
+surface_material_override/1 = ExtResource("7_m7wge")
+surface_material_override/2 = ExtResource("9_48fo0")
+surface_material_override/3 = ExtResource("8_hbwsv")
+surface_material_override/4 = ExtResource("10_jjjw6")
+
+[node name="Arms" parent="Azul/RootNode/CharacterArmature/Skeleton3D" parent_id_path=PackedInt32Array(944714472, 1539976226) index="13" unique_id=317768220]
+surface_material_override/0 = ExtResource("11_an3df")
+surface_material_override/1 = ExtResource("7_m7wge")
+
+[node name="Hitbox" type="Area3D" parent="Azul/RootNode/CharacterArmature" parent_id_path=PackedInt32Array(944714472, 1205612421) index="1" unique_id=1375055709 groups=["player_attack"]]
+transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, -0.00020258127, -0.011444981, 0.012452205)
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Azul/RootNode/CharacterArmature/Hitbox" unique_id=37581722]
+shape = SubResource("SphereShape3D_5c237")
+disabled = true
+
+[node name="hurtbox" type="Area3D" parent="Azul/RootNode/CharacterArmature" parent_id_path=PackedInt32Array(944714472, 1205612421) index="2" unique_id=530065452 groups=["player"]]
+transform = Transform3D(0.03333333, 0, 0, 0, -1.4570462e-09, -0.03333333, 0, 0.03333333, -1.4570462e-09, 0, 0, 0)
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Azul/RootNode/CharacterArmature/hurtbox" unique_id=983851741]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4025879, 0)
+shape = SubResource("CapsuleShape3D_ri7u6")
+
+[node name="AnimationPlayer" parent="Azul" index="1" unique_id=1195626059]
+autoplay = &"CharacterArmature|Idle"
+speed_scale = 3.0
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=592648169]
+transform = Transform3D(1, 0, 0, 0, 0.13460974, 0.99089867, 0, -0.99089867, 0.13460974, 0, 2.0147572, 2.2551813)
+light_energy = 2.585
+light_indirect_energy = 13.528
+light_volumetric_fog_energy = 1.28
+
+[node name="Fondo" parent="." unique_id=1163652709 instance=ExtResource("11_ihk7u")]
+transform = Transform3D(200, 0, -8.742278e-06, -8.742278e-06, 1.9106855e-15, -200, 0, 1, 3.8213708e-13, 0, 0, -77.31525)
+color_fondo = Color(0.9490196, 0.47058824, 0.18039216, 1)
+color_puntos = Color(0.8509804, 0.3254902, 0.11764706, 1)
+color_lineas = Color(1, 0.94509804, 0.7882353, 1)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1416218958]
+stream = ExtResource("12_pmfl0")
+autoplay = true
+
+[editable path="Rojo"]
+[editable path="Azul"]

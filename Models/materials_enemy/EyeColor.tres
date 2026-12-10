@@ -1,0 +1,5 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://i7csq52j7265"]
+
+[resource]
+resource_name = "EyeColor"
+albedo_color = Color(0.062037386, 0.15603656, 0.2259475, 1)

@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://4qs1kuepx6qq"]
+
+[ext_resource type="Shader" uid="uid://bqgo6uist4ahn" path="res://shaders/fondo_comic.gdshader" id="1_4i5bh"]
+[ext_resource type="Script" uid="uid://fn2t8bjmww8c" path="res://scripts/fondo_comic.gd" id="2_ybwcf"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_oldxp"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_i30ul"]
+render_priority = 0
+shader = ExtResource("1_4i5bh")
+shader_parameter/color_fondo = Color(0.22, 0.38, 0.88, 1)
+shader_parameter/color_puntos = Color(0.14, 0.26, 0.72, 1)
+shader_parameter/color_lineas = Color(0.88, 0.94, 1, 1)
+shader_parameter/tamano_puntos = 26.0
+shader_parameter/velocidad_puntos = 12.0
+shader_parameter/punto_min = 0.12
+shader_parameter/punto_max = 0.45
+shader_parameter/numero_lineas = 56.0
+shader_parameter/grosor_lineas = 0.35
+shader_parameter/parpadeo = 8.0
+shader_parameter/radio_libre = 0.45
+shader_parameter/intensidad = 0.0
+shader_parameter/impacto = 0.0
+
+[node name="Fondo" type="MeshInstance3D" unique_id=1163652709 groups=["fondo"]]
+transform = Transform3D(200, 0, 0, 0, 1, 0, 0, 0, 200, 0, 0, 0)
+mesh = SubResource("PlaneMesh_oldxp")
+surface_material_override/0 = SubResource("ShaderMaterial_i30ul")
+script = ExtResource("2_ybwcf")
