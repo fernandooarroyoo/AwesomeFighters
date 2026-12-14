@@ -1,5 +1,8 @@
 extends Camera3D
 
+const ESCENA_CAJA := preload("res://Escenas/caja_madera.tscn")
+@onready var ray = $RayCast3D
+
 # --- SEGUIMIENTO ---
 @export_group("Seguimiento")
 @export var tatami: Node3D                   # el nodo del tatami (su origen = centro)
@@ -26,6 +29,8 @@ extends Camera3D
 @export var velocidad_shake := 25.0
 @export var ignorar_time_scale := true
 
+
+
 var trauma := 0.0
 
 var _centro: Vector3
@@ -43,7 +48,6 @@ var _ultimo_tick := 0
 func _ready() -> void:
 	add_to_group("camara")
 
-	# La posición que le diste en el editor es el encuadre base
 	_centro = tatami.global_position if tatami else Vector3.ZERO
 	var offset := global_position - _centro
 	_direccion = offset.normalized()
@@ -59,6 +63,20 @@ func _process(delta: float) -> void:
 	_seguir(delta)
 	_temblar()
 
+
+func _input(event):
+	var mouse_pos = get_viewport().get_mouse_position()
+	var from = project_ray_origin(mouse_pos)
+	var to = from + project_ray_normal(mouse_pos) * 1000.0
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		ray.global_position = from
+		ray.look_at(to)
+		ray.target_position = Vector3(0, 0, -1000) # Siempre apunta en su -Z local
+		ray.force_raycast_update()
+		if ray.is_colliding():
+			var objeto = ray.get_collider()
+			if objeto.name == "Tatami":
+				crear_cubo(ray.get_collision_point())
 
 # ---------------------------------------------------------
 #  SEGUIMIENTO
@@ -162,3 +180,16 @@ func _temblar() -> void:
 	var fuerza := trauma * trauma
 	h_offset = max_desplazamiento.x * fuerza * _ruido.get_noise_2d(_t, 0.0)
 	v_offset = max_desplazamiento.y * fuerza * _ruido.get_noise_2d(0.0, _t)
+
+
+# ---------------------------------------------------------
+#  CREAR CUBO
+# ---------------------------------------------------------
+func crear_cubo(pos):
+	
+	print("[Posicion instancia]", pos)
+	var caja_ins: Node3D = ESCENA_CAJA.instantiate()
+
+	get_tree().current_scene.add_child(caja_ins)
+	
+	caja_ins.global_position = pos

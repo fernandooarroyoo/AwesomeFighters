@@ -32,6 +32,8 @@ transform = Transform3D(1, 0, 0, 0, 0.6140278, 0.78928447, 0, -0.78928447, 0.614
 script = ExtResource("1_iek7c")
 tatami = NodePath("../Escenario/tatami")
 
+[node name="RayCast3D" type="RayCast3D" parent="Camera3D" unique_id=1752413329]
+
 [node name="Escenario" type="Node3D" parent="." unique_id=1911213118]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 
@@ -53,10 +55,10 @@ transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 3.794959, 0
 [node name="Enemigo" parent="." unique_id=1476726485 instance=ExtResource("3_fkr3y")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9067678, 0.05728817, 4.062129)
 rango_vision = 15.0
-depurar = true
 
 [node name="GestorPartida" type="Node" parent="." unique_id=1210245467]
 script = ExtResource("7_bl1e2")
+escena_ganador = "uid://iqksnsy6lbxt"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=636114379]
 stream = ExtResource("8_t6ahs")

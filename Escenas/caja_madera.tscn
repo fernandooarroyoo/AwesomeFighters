@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://d2lp880s5nwdt"]
+
+[ext_resource type="Script" uid="uid://cxd4rjg6p4loe" path="res://scripts/caja_madera.gd" id="1_8u3fx"]
+[ext_resource type="Texture2D" uid="uid://dj0o410q4m346" path="res://texturas/Awesome_box.png" id="2_paocv"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ub41w"]
+
+[node name="Caja" type="MeshInstance3D" unique_id=239442383]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0, 0)
+script = ExtResource("1_8u3fx")
+textura_cubo = ExtResource("2_paocv")
+
+[node name="Area3D" type="StaticBody3D" parent="." unique_id=2035408636]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1044375963]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0.5)
+shape = SubResource("BoxShape3D_ub41w")

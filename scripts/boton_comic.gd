@@ -34,8 +34,8 @@ func _ready() -> void:
 
 	mouse_entered.connect(_resaltar.bind(true))
 	mouse_exited.connect(_resaltar.bind(false))
-	focus_entered.connect(_resaltar.bind(true))   # para mando o teclado
-	focus_exited.connect(_resaltar.bind(false))
+	#focus_entered.connect(_resaltar.bind(true))   # para mando o teclado, lo hago a futuro
+	#focus_exited.connect(_resaltar.bind(false))
 
 
 func _caja(color: Color, desplazamiento_sombra: Vector2) -> StyleBoxFlat:

@@ -2,7 +2,7 @@ extends CanvasLayer
 
 const SHADER := preload("res://shaders/transicion_halftone.gdshader")
 
-# Ajustes (edítalos aquí: los Autoload no se ven en el Inspector)
+# Ajustes 
 var color_telon := Color("1B1F3B")
 var duracion_entrada := 0.6
 var duracion_salida := 0.6

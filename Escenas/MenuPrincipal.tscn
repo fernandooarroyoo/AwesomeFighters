@@ -121,7 +121,7 @@ inclinacion = -0.15
 [node name="PJ" parent="." unique_id=1717621080 instance=ExtResource("4_1dxjv")]
 transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
 
-[node name="Skeleton3D" parent="PJ/RootNode/CharacterArmature" parent_id_path=PackedInt32Array(1717621080, 1205612421) index="0" unique_id=1539976226]
+[node name="Skeleton3D" parent="PJ/RootNode/CharacterArmature" parent_id_path=PackedInt32Array(1717621080, 631109916) index="0" unique_id=322847820]
 bones/1/rotation = Quaternion(7.861136e-06, 0.70295197, 0.7112374, 7.769724e-06)
 bones/2/position = Vector3(2.1529857e-05, 0.005903514, 0.0015489031)
 bones/4/rotation = Quaternion(0.16683151, 4.3189976e-07, 1.03120186e-07, 0.9859855)
@@ -147,50 +147,50 @@ bones/24/rotation = Quaternion(0.9101398, -0.013653485, -0.007359127, 0.41401088
 bones/25/rotation = Quaternion(0.69220984, -0.011379683, -0.015124413, 0.721448)
 bones/27/rotation = Quaternion(-7.861136e-06, 0.70295197, 0.7112374, -7.769724e-06)
 
-[node name="Foot_L" parent="PJ/RootNode/CharacterArmature/Skeleton3D" index="0" unique_id=194793588]
+[node name="Foot_L" parent="PJ/RootNode/CharacterArmature/Skeleton3D" index="0" unique_id=204796752]
 transform = Transform3D(-1, 4.765696e-07, 2.211134e-05, -7.3560943e-07, -0.9999313, -0.0117167225, 2.2104236e-05, -0.011716842, 0.9999313, 0.0054592383, 0.0004517022, 0.00022247485)
 
-[node name="Ear3_L" parent="PJ/RootNode/CharacterArmature/Skeleton3D" index="1" unique_id=217109295]
+[node name="Ear3_L" parent="PJ/RootNode/CharacterArmature/Skeleton3D" index="1" unique_id=745720179]
 transform = Transform3D(0.9999993, 4.656613e-09, 5.0175004e-08, 5.9604645e-08, 0.9051736, -0.4250412, 6.769551e-08, 0.4250412, 0.90517354, 0.008768445, 0.0003001014, 0.03292256)
 
-[node name="Ear3_R" parent="PJ/RootNode/CharacterArmature/Skeleton3D" index="2" unique_id=886675535]
+[node name="Ear3_R" parent="PJ/RootNode/CharacterArmature/Skeleton3D" index="2" unique_id=1120298948]
 transform = Transform3D(0.99999946, -3.8184226e-08, -2.46102e-07, -4.8661605e-08, 0.9051738, -0.42504138, 8.841744e-08, 0.42504126, 0.9051737, -0.008768447, 0.00030010124, 0.03292256)
 
-[node name="Fist_L" parent="PJ/RootNode/CharacterArmature/Skeleton3D" index="3" unique_id=1336342909]
+[node name="Fist_L" parent="PJ/RootNode/CharacterArmature/Skeleton3D" index="3" unique_id=1175799091]
 transform = Transform3D(-0.57849693, 0.53606933, 0.61479324, -0.80725014, -0.26815, -0.52577806, -0.11699655, -0.8004531, 0.58786607, 0.008960748, -0.00073766, 0.005352379)
 
-[node name="Fist_R" parent="PJ/RootNode/CharacterArmature/Skeleton3D" index="4" unique_id=235006199]
+[node name="Fist_R" parent="PJ/RootNode/CharacterArmature/Skeleton3D" index="4" unique_id=212299258]
 transform = Transform3D(-0.57849705, -0.5360694, -0.6147934, 0.8072505, -0.2681502, -0.52577776, 0.11699631, -0.800453, 0.58786625, -0.008960751, -0.0007376611, 0.005352376)
 
-[node name="LowerLeg_L" parent="PJ/RootNode/CharacterArmature/Skeleton3D" index="5" unique_id=1974090203]
+[node name="LowerLeg_L" parent="PJ/RootNode/CharacterArmature/Skeleton3D" index="5" unique_id=291490754]
 transform = Transform3D(0.99961954, 0.01938794, 0.019634075, -0.027446907, 0.6254409, 0.77979016, 0.0028385075, -0.7800316, 0.6257352, 0.005401326, -0.0014215077, 0.0025059679)
 
-[node name="LowerLeg_R" parent="PJ/RootNode/CharacterArmature/Skeleton3D" index="6" unique_id=1915272936]
+[node name="LowerLeg_R" parent="PJ/RootNode/CharacterArmature/Skeleton3D" index="6" unique_id=2089616031]
 transform = Transform3D(0.99961936, -0.019387791, -0.019633792, 0.027446602, 0.62544054, 0.7797896, -0.002838565, -0.7800308, 0.62573504, -0.005401325, -0.0014215062, 0.0025059683)
 
-[node name="Foot_R" parent="PJ/RootNode/CharacterArmature/Skeleton3D" index="8" unique_id=1348610763]
+[node name="Foot_R" parent="PJ/RootNode/CharacterArmature/Skeleton3D" index="8" unique_id=234633841]
 transform = Transform3D(-1, 4.770389e-07, -2.2100165e-05, -2.1806457e-07, -0.9999313, -0.0117167225, -2.2104236e-05, -0.011716842, 0.9999313, -0.0054592383, 0.00045170216, 0.00022247485)
 
-[node name="Body" parent="PJ/RootNode/CharacterArmature/Skeleton3D" index="10" unique_id=1762774195]
+[node name="Body" parent="PJ/RootNode/CharacterArmature/Skeleton3D" index="10" unique_id=158785642]
 surface_material_override/0 = ExtResource("5_cq8l1")
 surface_material_override/1 = ExtResource("6_84324")
 surface_material_override/2 = ExtResource("7_7n3fc")
 
-[node name="Ears" parent="PJ/RootNode/CharacterArmature/Skeleton3D" index="11" unique_id=1463920297]
+[node name="Ears" parent="PJ/RootNode/CharacterArmature/Skeleton3D" index="11" unique_id=350997441]
 surface_material_override/0 = ExtResource("5_cq8l1")
 
-[node name="Head" parent="PJ/RootNode/CharacterArmature/Skeleton3D" index="12" unique_id=1536832134]
+[node name="Head" parent="PJ/RootNode/CharacterArmature/Skeleton3D" index="12" unique_id=1116150893]
 surface_material_override/0 = ExtResource("5_cq8l1")
 surface_material_override/1 = ExtResource("6_84324")
 surface_material_override/2 = ExtResource("8_pskqo")
 surface_material_override/3 = ExtResource("7_7n3fc")
 surface_material_override/4 = ExtResource("9_2rgou")
 
-[node name="Arms" parent="PJ/RootNode/CharacterArmature/Skeleton3D" index="13" unique_id=317768220]
+[node name="Arms" parent="PJ/RootNode/CharacterArmature/Skeleton3D" index="13" unique_id=791412764]
 surface_material_override/0 = ExtResource("5_cq8l1")
 surface_material_override/1 = ExtResource("6_84324")
 
-[node name="Hitbox" type="Area3D" parent="PJ/RootNode/CharacterArmature" parent_id_path=PackedInt32Array(1717621080, 1205612421) index="1" unique_id=269293978 groups=["player_attack"]]
+[node name="Hitbox" type="Area3D" parent="PJ/RootNode/CharacterArmature" parent_id_path=PackedInt32Array(1717621080, 631109916) index="1" unique_id=269293978 groups=["player_attack"]]
 transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, -0.00020258127, -0.011444981, 0.012452205)
 collision_layer = 3
 collision_mask = 3
@@ -199,7 +199,7 @@ collision_mask = 3
 shape = SubResource("SphereShape3D_o6c4e")
 disabled = true
 
-[node name="hurtbox" type="Area3D" parent="PJ/RootNode/CharacterArmature" parent_id_path=PackedInt32Array(1717621080, 1205612421) index="2" unique_id=1377405632 groups=["player"]]
+[node name="hurtbox" type="Area3D" parent="PJ/RootNode/CharacterArmature" parent_id_path=PackedInt32Array(1717621080, 631109916) index="2" unique_id=1377405632 groups=["player"]]
 transform = Transform3D(0.03333333, 0, 0, 0, -1.4570462e-09, -0.03333333, 0, 0.03333333, -1.4570462e-09, 0, 0, 0)
 collision_layer = 3
 collision_mask = 3
@@ -208,7 +208,7 @@ collision_mask = 3
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4025879, 0)
 shape = SubResource("CapsuleShape3D_jdwud")
 
-[node name="AnimationPlayer" parent="PJ" index="1" unique_id=1195626059]
+[node name="AnimationPlayer" parent="PJ" index="1" unique_id=378057425]
 autoplay = &"CharacterArmature|Idle"
 speed_scale = 3.0
 
